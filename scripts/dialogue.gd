@@ -1,17 +1,9 @@
 extends CanvasLayer
-## Boîte de dialogue globale (autoload « Dialogue »).
-##
-## Usage :
-##   await Dialogue.jouer("id_du_dialogue")        # lit res://dialogues/dialogues.json
-##   await Dialogue.dire("Nom", "Une réplique")    # réplique rapide, sans fichier
-##
-## Les répliques se modifient dans dialogues/dialogues.json, sans toucher au code.
 
 signal dialogue_fini
 
 const FICHIER := "res://dialogues/dialogues.json"
 
-## Vrai pendant qu'un dialogue est affiché : le joueur ne peut pas bouger.
 var actif := false
 
 var _donnees: Dictionary = {}
@@ -86,7 +78,6 @@ func _input(event: InputEvent) -> void:
 func _terminer() -> void:
 	_panneau.visible = false
 	actif = false
-	# Effets facultatifs décrits dans le fichier JSON.
 	if _effets.has("pose_drapeau"):
 		GameState.poser_drapeau(str(_effets["pose_drapeau"]))
 	if _effets.has("donne_objet"):

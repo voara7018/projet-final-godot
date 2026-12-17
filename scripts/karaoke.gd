@@ -1,6 +1,4 @@
 extends Minijeu
-## Mini-jeu de rythme : choisir une chanson puis suivre les flèches.
-## Les séquences et les réglages sont regroupés dans CHANSONS.
 
 const VIES_DEPART := 5
 const Y_VALIDATION := 520.0

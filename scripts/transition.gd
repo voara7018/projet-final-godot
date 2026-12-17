@@ -1,8 +1,5 @@
 extends CanvasLayer
-## Changement de scène avec fondu (autoload « Transition »).
-## Usage : Transition.aller_vers("res://scenes/lieu_1_marche.tscn")
 
-## Vrai pendant le fondu : le joueur ne peut pas bouger.
 var occupe := false
 
 var _rideau: ColorRect

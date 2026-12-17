@@ -1,13 +1,1 @@
-res://scenes/carte.tscn
-res://scripts/game_state.gd
-res://scenes/lieu_1_marche.tscn
-res://scenes/lieu_2_riviere.tscn
-res://scenes/lieu_3_colline.tscn
 res://dialogues/dialogues.json
-res://scripts/lieu.gd
-res://scenes/intro.tscn
-res://scenes/intro.gd
-res://scenes/fin.tscn
-res://scenes/fin.gd
-res://scenes/menu.tscn
-res://scenes/menu.gd

@@ -1,5 +1,4 @@
 extends Lieu
-## Après le karaoké, revenir à la carte pour laisser parler le journal.
 
 func lancer_minijeu() -> void:
 	super.lancer_minijeu()

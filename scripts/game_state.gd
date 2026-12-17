@@ -1,19 +1,12 @@
 extends Node
-## État global du jeu (autoload « GameState »).
-## Il mémorise l'avancement : drapeaux, objets, résultats des minijeux.
-## Il définit aussi les touches du jeu (voir _creer_actions).
 
 signal drapeau_pose(nom: String)
 signal objet_ajoute(nom: String)
 
-## Drapeaux : petites informations vrai/faux (ex. "parle_rado").
 var drapeaux: Dictionary = {}
-## Objets collectés, dans l'ordre d'obtention.
 var inventaire: Array[String] = []
-## Résultats des minijeux : nom -> { "reussi": bool, "score": int }
 var minijeux: Dictionary = {}
 
-# Correspondance entre les minijeux et les photos
 const RECOMPENSES := {
 	"tri_marche": "photo_1",
 	"tri_riviere": "photo_2",
@@ -25,14 +18,10 @@ const RECOMPENSES := {
 
 const TOTAL_PHOTOS := 3
 
-# Objet bonus
 const TICKET_CINEMA := "ticket_cinema_trouve"
 
-## Repère (Marker2D) où le joueur apparaît dans la prochaine scène.
 var point_arrivee := ""
-## Scène à rejoindre à la fin d'un minijeu.
 var lieu_retour := ""
-## Nom du minijeu en cours (fixé par le lieu avant le lancement).
 var minijeu_en_cours := ""
 
 
@@ -40,7 +29,6 @@ func _ready() -> void:
 	_creer_actions()
 
 
-# --- Drapeaux ---------------------------------------------------------------
 
 func poser_drapeau(nom: String, valeur: bool = true) -> void:
 	drapeaux[nom] = valeur
@@ -51,7 +39,6 @@ func a_drapeau(nom: String) -> bool:
 	return drapeaux.get(nom, false)
 
 
-# --- Objets -----------------------------------------------------------------
 
 func ajouter_objet(nom: String) -> void:
 	if nom in inventaire:
@@ -64,10 +51,7 @@ func a_objet(nom: String) -> bool:
 	return nom in inventaire
 
 
-# --- Minijeux ---------------------------------------------------------------
 
-## Appelée par un minijeu à sa fin. Pose aussi le drapeau
-## "minijeu_<nom>_reussi" quand le défi est réussi.
 func enregistrer_minijeu(nom: String, reussi: bool, score: int) -> void:
 	var deja_reussi := minijeu_reussi(nom)
 
@@ -89,7 +73,6 @@ func enregistrer_minijeu(nom: String, reussi: bool, score: int) -> void:
 			if toutes_photos_obtenues():
 				print("Tous les souvenirs sont réunis !")
 				
-# --- Gestion des souvenirs ---
 
 func nombre_photos() -> int:
 	var total := 0
@@ -117,7 +100,6 @@ func minijeu_reussi(nom: String) -> bool:
 func drapeau_minijeu(nom: String) -> String:
 	return "minijeu_" + nom + "_reussi"
 
-# --- Gestion du ticket de cinéma ---
 
 func obtenir_ticket_cinema() -> void:
 	if a_ticket_cinema():
@@ -130,7 +112,6 @@ func obtenir_ticket_cinema() -> void:
 func a_ticket_cinema() -> bool:
 	return a_objet(TICKET_CINEMA)
 	
-# --- Divers -----------------------------------------------------------------
 
 func reinitialiser() -> void:
 	drapeaux.clear()
@@ -140,9 +121,6 @@ func reinitialiser() -> void:
 	lieu_retour = ""
 	minijeu_en_cours = ""
 
-
-## Définit les touches par code : flèches, ZQSD/WASD (position physique des
-## touches, donc valable en AZERTY et en QWERTY), E / Espace / Entrée.
 func _creer_actions() -> void:
 	var touches := {
 		"haut": [KEY_UP, KEY_W],

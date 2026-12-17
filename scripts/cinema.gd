@@ -1,6 +1,4 @@
 extends Minijeu
-## Mini-jeu du cinéma : retrouver le film correspondant à la lettre.
-## Les affiches et les personnages disposent de dessins de remplacement.
 
 const FILMS: Array[Dictionary] = [
 	{

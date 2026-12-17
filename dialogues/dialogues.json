@@ -1,214 +1,214 @@
 {
   "fin_2050": {
-    "nom": "June",
-    "lignes": [
-      "Maman... regarde. J’ai retrouvé tes trois photos.",
-      "La photo de classe... ton premier rendez-vous... et votre chanson.",
-      "Mère : Cette robe... cette journée... Je me souviens de mes amies.",
-      "Mère : Et lui... c’est le garçon qui m’attendait au cinéma.",
-      "Mère : Nous avons chanté ensemble ce soir-là. C’était le début de notre histoire.",
-      "June : Tu te souviens de papa ?",
-      "Mère : Oui. De notre rencontre, de nos études, de notre mariage... de toute notre vie.",
-      "Mère : Merci de m’avoir ramenée jusqu’à ces souvenirs, June.",
-      "June : Je voulais simplement que tu retrouves votre histoire.",
+	"nom": "June",
+	"lignes": [
+	  "Maman... regarde. J’ai retrouvé tes trois photos.",
+	  "La photo de classe... ton premier rendez-vous... et votre chanson.",
+	  "Mère : Cette robe... cette journée... Je me souviens de mes amies.",
+	  "Mère : Et lui... c’est le garçon qui m’attendait au cinéma.",
+	  "Mère : Nous avons chanté ensemble ce soir-là. C’était le début de notre histoire.",
+	  "June : Tu te souviens de papa ?",
+	  "Mère : Oui. De notre rencontre, de nos études, de notre mariage... de toute notre vie.",
+	  "Mère : Merci de m’avoir ramenée jusqu’à ces souvenirs, June.",
+	  "June : Je voulais simplement que tu retrouves votre histoire.",
       "Sa mère la serre fort dans ses bras. Pour la première fois depuis longtemps, elle sourit avec sérénité."
-    ],
-    "pose_drapeau": "jeu_termine"
+	],
+	"pose_drapeau": "jeu_termine"
   },
   "intro_2050": {
-    "nom": "June",
-    "lignes": [
-      "Dans les affaires de maman, je trouve son ancien journal.",
-      "Trois photos effacées sont cachées entre les pages.",
-      "Si je retrouve les souvenirs derrière ces photos, maman pourra peut-être se rappeler.",
+	"nom": "June",
+	"lignes": [
+	  "Dans les affaires de maman, je trouve son ancien journal.",
+	  "Trois photos effacées sont cachées entre les pages.",
+	  "Si je retrouve les souvenirs derrière ces photos, maman pourra peut-être se rappeler.",
       "Mes paupières deviennent lourdes…"
-    ],
-    "pose_drapeau": "intro_terminee"
+	],
+	"pose_drapeau": "intro_terminee"
   },
   "journal_cinema": {
-    "nom": "Journal intime",
-    "lignes": [
-      "Cher journal...",
-      "La photo de classe est enfin prise !",
-      "J'ai reçu une lettre anonyme aujourd'hui.",
-      "Une séance de cinéma à 16h30...",
-      "Un mouchoir et une bouée. Qu'est-ce que cela signifie ?",
+	"nom": "Journal intime",
+	"lignes": [
+	  "Cher journal...",
+	  "La photo de classe est enfin prise !",
+	  "J'ai reçu une lettre anonyme aujourd'hui.",
+	  "Une séance de cinéma à 16h30...",
+	  "Un mouchoir et une bouée. Qu'est-ce que cela signifie ?",
       "Je dois me rendre au cinéma."
-    ],
-    "pose_drapeau": "journal_cinema_lu"
+	],
+	"pose_drapeau": "journal_cinema_lu"
   },
   "journal_karaoke": {
-    "nom": "Journal intime",
-    "lignes": [
-      "Cher journal...",
-      "Je crois que cette rencontre restera gravée dans ma mémoire.",
-      "Il m'a proposé de le rejoindre ce soir au karaoké.",
-      "Je suis un peu nerveuse...",
+	"nom": "Journal intime",
+	"lignes": [
+	  "Cher journal...",
+	  "Je crois que cette rencontre restera gravée dans ma mémoire.",
+	  "Il m'a proposé de le rejoindre ce soir au karaoké.",
+	  "Je suis un peu nerveuse...",
       "Mais je ne veux manquer ça pour rien au monde !"
-    ],
-    "pose_drapeau": "journal_karaoke_lu"
+	],
+	"pose_drapeau": "journal_karaoke_lu"
   },
   "carte_intro": {
-    "nom": "June",
-    "lignes": [
-      "Été 2000...",
-      "Attends... Où est-ce que je suis ?",
-      "Ce téléphone à clapet... Ces vêtements...",
-      "Mais... c'est le visage de maman dans le miroir !",
-      "Je suis dans le corps de ma mère adolescente ?!",
-      "Son journal intime est toujours avec moi.",
-      "Ces trois photographies... Je dois retrouver les souvenirs qui leur correspondent.",
-      "Commençons par sa chambre.",
+	"nom": "June",
+	"lignes": [
+	  "Été 2000...",
+	  "Attends... Où est-ce que je suis ?",
+	  "Ce téléphone à clapet... Ces vêtements...",
+	  "Mais... c'est le visage de maman dans le miroir !",
+	  "Je suis dans le corps de ma mère adolescente ?!",
+	  "Son journal intime est toujours avec moi.",
+	  "Ces trois photographies... Je dois retrouver les souvenirs qui leur correspondent.",
+	  "Commençons par sa chambre.",
       "Utilise les flèches ou ZQSD pour te déplacer et E pour interagir."
-    ]
+	]
   },
   "marche_arrivee": {
-    "nom": "Narrateur",
-    "lignes": [
-      "Le marché est en pleine effervescence.",
+	"nom": "Narrateur",
+	"lignes": [
+	  "Le marché est en pleine effervescence.",
       "Rado semble avoir besoin d'aide pour trier sa marchandise."
-    ]
+	]
   },
   "marche_rado": {
-    "nom": "Rado",
-    "lignes": [
-      "Bonjour ! Mes paniers sont tous mélangés.",
+	"nom": "Rado",
+	"lignes": [
+	  "Bonjour ! Mes paniers sont tous mélangés.",
       "Va voir la borne « Défi » : trie les fruits mûrs à gauche, les abîmés à droite."
-    ]
+	]
   },
   "marche_rado_apres": {
-    "nom": "Rado",
-    "lignes": [
-      "Merci, tu m'as sauvé la matinée !",
+	"nom": "Rado",
+	"lignes": [
+	  "Merci, tu m'as sauvé la matinée !",
       "Prends cette clé de bois. Elle ouvrira le chemin de la rivière."
-    ],
-    "donne_objet": "Clé de bois"
+	],
+	"donne_objet": "Clé de bois"
   },
   "riviere_arrivee": {
-    "nom": "Narrateur",
-    "lignes": [
+	"nom": "Narrateur",
+	"lignes": [
       "L'eau coule doucement. Soa pêche sur la berge."
-    ]
+	]
   },
   "riviere_soa": {
-    "nom": "Soa",
-    "lignes": [
+	"nom": "Soa",
+	"lignes": [
       "Les poissons ne mordent plus. Peux-tu m'aider à trier mes prises ?"
-    ]
+	]
   },
   "riviere_soa_apres": {
-    "nom": "Soa",
-    "lignes": [
-      "Bravo ! Voici une plume de héron, un porte-bonheur.",
+	"nom": "Soa",
+	"lignes": [
+	  "Bravo ! Voici une plume de héron, un porte-bonheur.",
       "Tojo t'attend en haut de la colline."
-    ],
-    "donne_objet": "Plume de héron"
+	],
+	"donne_objet": "Plume de héron"
   },
   "colline_arrivee": {
-    "nom": "Narrateur",
-    "lignes": [
+	"nom": "Narrateur",
+	"lignes": [
       "Le vent souffle fort au sommet. Tojo regarde l'horizon."
-    ]
+	]
   },
   "colline_tojo": {
-    "nom": "Tojo",
-    "lignes": [
+	"nom": "Tojo",
+	"lignes": [
       "Tu as fait un long chemin. Un dernier défi, et l'histoire est complète."
-    ]
+	]
   },
   "colline_tojo_apres": {
-    "nom": "Tojo",
-    "lignes": [
-      "Tu as réuni tous les indices.",
+	"nom": "Tojo",
+	"lignes": [
+	  "Tu as réuni tous les indices.",
       "Voici la fin de cet exemple. À vous d'écrire la vraie histoire !"
-    ],
-    "pose_drapeau": "fin_jeu"
+	],
+	"pose_drapeau": "fin_jeu"
   },
   "chambre_arrivee": {
-    "nom": "June",
-    "lignes": [
-      "C’est la chambre de maman en 2000 !",
-      "Sa meilleure amie lui demande une tenue des années 2000 pour la photo de classe.",
+	"nom": "June",
+	"lignes": [
+	  "C’est la chambre de maman en 2000 !",
+	  "Sa meilleure amie lui demande une tenue des années 2000 pour la photo de classe.",
       "Je dois retrouver les bons vêtements. La lettre est près du bureau."
-    ]
+	]
   },
   "lettre_admirateur": {
-    "nom": "June",
-    "lignes": [
-      "Une autre lettre était glissée sous les vêtements...",
-      "« Rendez-vous au cinéma à 16h30. Apporte un mouchoir et une bouée. »",
+	"nom": "June",
+	"lignes": [
+	  "Une autre lettre était glissée sous les vêtements...",
+	  "« Rendez-vous au cinéma à 16h30. Apporte un mouchoir et une bouée. »",
       "Un admirateur secret ? Je dois découvrir qui m'attend au cinéma."
-    ]
+	]
   },
   "hopital_2050": {
-    "nom": "Narrateur",
-    "lignes": [
-      "2050. Maman est à l’hôpital après un accident.",
-      "Elle a perdu une grande partie de ses souvenirs.",
-      "Elle ne reconnaît presque plus son histoire avec papa.",
+	"nom": "Narrateur",
+	"lignes": [
+	  "2050. Maman est à l’hôpital après un accident.",
+	  "Elle a perdu une grande partie de ses souvenirs.",
+	  "Elle ne reconnaît presque plus son histoire avec papa.",
       "Je dois retrouver les trois photos qui pourront tout lui rappeler."
-    ]
+	]
   },
   "cinema_arrivee": {
-    "nom": "June",
-    "lignes": [
-      "Me voilà au cinéma... Il est presque 16h30.",
-      "La lettre parlait d’un mouchoir et d’une bouée.",
+	"nom": "June",
+	"lignes": [
+	  "Me voilà au cinéma... Il est presque 16h30.",
+	  "La lettre parlait d’un mouchoir et d’une bouée.",
       "Je dois trouver l’affiche du film qui réunit ces deux indices."
-    ]
+	]
   },
   "cinema_revelation": {
-    "nom": "June",
-    "lignes": [
-      "C’est toi, mon admirateur secret ?",
-      "Garçon : Je voulais te voir depuis longtemps.",
-      "June : J’ai l’impression de te connaître... et pourtant, c’est notre première rencontre.",
+	"nom": "June",
+	"lignes": [
+	  "C’est toi, mon admirateur secret ?",
+	  "Garçon : Je voulais te voir depuis longtemps.",
+	  "June : J’ai l’impression de te connaître... et pourtant, c’est notre première rencontre.",
       "Garçon : Alors gardons un souvenir de ce moment."
-    ]
+	]
   },
   "cinema_karaoke": {
-    "nom": "Garçon",
-    "lignes": [
-      "On se retrouve ce soir au karaoké ?",
-      "June : Au karaoké ? D’accord, je viendrai !",
+	"nom": "Garçon",
+	"lignes": [
+	  "On se retrouve ce soir au karaoké ?",
+	  "June : Au karaoké ? D’accord, je viendrai !",
       "Une nouvelle page de son journal m’attend là-bas."
-    ]
+	]
   },
   "karaoke_arrivee": {
-    "nom": "Présentateur",
-    "lignes": [
-      "Bienvenue au karaoké ! Ce soir, la scène est à toi.",
-      "June : Je ne sais pas si j’oserai chanter devant tout le monde...",
-      "Garçon : Je serai juste là. Tu peux le faire !",
+	"nom": "Présentateur",
+	"lignes": [
+	  "Bienvenue au karaoké ! Ce soir, la scène est à toi.",
+	  "June : Je ne sais pas si j’oserai chanter devant tout le monde...",
+	  "Garçon : Je serai juste là. Tu peux le faire !",
       "Présentateur : Choisis une chanson et suis les flèches au rythme de la musique !"
-    ]
+	]
   },
   "karaoke_photo": {
-    "nom": "June",
-    "lignes": [
-      "Je ne savais pas que maman aimait autant chanter...",
+	"nom": "June",
+	"lignes": [
+	  "Je ne savais pas que maman aimait autant chanter...",
       "Et cette chanson... elle restera notre souvenir."
-    ]
+	]
   },
   "journal_retour_2050": {
-    "nom": "Journal intime",
-    "lignes": [
-      "Les trois photos sont enfin réunies.",
-      "Chaque image a réveillé un morceau de son histoire.",
+	"nom": "Journal intime",
+	"lignes": [
+	  "Les trois photos sont enfin réunies.",
+	  "Chaque image a réveillé un morceau de son histoire.",
       "Il est temps de retourner en 2050 et de montrer ces souvenirs à maman."
-    ],
-    "pose_drapeau": "journal_retour_2050_lu"
+	],
+	"pose_drapeau": "journal_retour_2050_lu"
   },
   "karaoke_presentateur": {
-    "nom": "Présentateur",
-    "lignes": [
+	"nom": "Présentateur",
+	"lignes": [
       "Bienvenue ! Choisis ta chanson et amuse-toi sur scène."
-    ]
+	]
   },
   "karaoke_presentateur_apres": {
-    "nom": "Présentateur",
-    "lignes": [
+	"nom": "Présentateur",
+	"lignes": [
       "Tu as mis toute la salle d’accord. Quel beau souvenir !"
-    ]
+	]
   }
 }

@@ -1,6 +1,4 @@
 extends Minijeu
-## Mini-jeu de tri des vêtements de June.
-## Les dessins sont provisoires et peuvent être remplacés par des textures.
 
 const TOTAL := 10
 const CENTRE := Vector2(640, 315)

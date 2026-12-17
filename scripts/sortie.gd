@@ -1,11 +1,5 @@
 class_name Sortie
 extends Area2D
-## Passage vers une autre scène. Se déclenche quand le joueur entre dans la zone.
-##
-## destination      : scène à rejoindre (fichier .tscn)
-## point_arrivee    : nom du Marker2D où apparaît le joueur dans cette scène
-## drapeau_requis   : drapeau à posséder pour passer (vide = toujours ouvert)
-## message_bloque   : réplique affichée quand le passage est fermé
 
 @export_file("*.tscn") var destination := ""
 @export var point_arrivee := "Depart"

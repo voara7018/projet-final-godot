@@ -1,16 +1,8 @@
 class_name Minijeu
 extends Node2D
-## Classe de base de tous les minijeux.
-##
-## Contrat : un minijeu est une scène autonome qui hérite de cette classe et
-## appelle terminer(reussi, score) quand la partie est finie.
-## Le reste (enregistrement du résultat, écran de fin, retour au lieu) est géré ici.
-##
-## Pour tester un minijeu seul : ouvrez sa scène et lancez-la avec F6.
 
 signal fini(reussi: bool, score: int)
 
-## Nom utilisé si aucun lieu n'a fixé GameState.minijeu_en_cours (test seul).
 @export var nom_minijeu := "minijeu"
 
 var _termine := false

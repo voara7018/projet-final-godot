@@ -1,8 +1,5 @@
 class_name Joueur
 extends CharacterBody2D
-## Personnage contrôlé par le joueur (vue de dessus).
-## Déplacement : flèches ou ZQSD. Interaction : E, Espace ou Entrée.
-## Remplacez le dessin (_draw) par un AnimatedSprite2D pour habiller le personnage.
 
 @export var vitesse := 240.0
 @export var couleur := Color("76B729")

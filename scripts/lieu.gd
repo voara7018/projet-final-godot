@@ -1,19 +1,5 @@
 class_name Lieu
 extends Node2D
-## Scène de base d'un lieu : un écran fixe de 1280 x 720.
-## Chaque lieu du jeu est une scène qui utilise ce script.
-##
-## Le script gère :
-##   - les murs autour de l'écran ;
-##   - le placement du joueur sur le bon repère à l'arrivée ;
-##   - le dialogue d'arrivée (joué une seule fois) ;
-##   - le lancement automatique du minijeu à la première arrivée ;
-##   - une petite barre d'information (titre du lieu et objets).
-##
-## Repères attendus dans la scène (noeuds nommés) :
-##   Joueur  : instance de joueur.tscn
-##   Depart  : Marker2D, position par défaut du joueur
-##   Borne   : (facultatif) Interactif pour relancer le minijeu
 
 @export var nom_lieu := "lieu"
 @export var titre := "Lieu"
@@ -39,37 +25,29 @@ func _ready() -> void:
 
 
 func _sequence_arrivee() -> void:
-	# Attendre la fin de la transition
 	await get_tree().process_frame
 
 	while Transition.occupe:
 		await get_tree().process_frame
 
-	# Dialogue de première arrivée
 	if dialogue_arrivee != "" and not GameState.a_drapeau("vu_" + nom_lieu):
 		GameState.poser_drapeau("vu_" + nom_lieu)
 		await Dialogue.jouer(dialogue_arrivee)
 
-	# Lecture du journal uniquement sur la carte
-		# Gestion de la progression sur la carte
 	if nom_lieu == "carte":
 
-		# Retour en 2050 uniquement lorsque les trois photos sont réunies.
 		if GameState.toutes_photos_obtenues():
 			if not GameState.a_drapeau("journal_retour_2050_lu"):
 				await Dialogue.jouer("journal_retour_2050")
 			Transition.aller_vers("res://scenes/fin.tscn")
 			return
 
-		# Sinon, consulter le journal intime pour connaître la prochaine destination.
 		await _lire_journal()
 
-	# Lancement automatique du minijeu
 	if lancer_minijeu_auto and minijeu_scene != "" and not GameState.minijeu_tente(minijeu_nom):
 		lancer_minijeu()
 
 
-## Lance le minijeu du lieu (appelée à l'arrivée ou par la borne).
 func lancer_minijeu() -> void:
 	if minijeu_scene == "" or Dialogue.actif or Transition.occupe:
 		return
@@ -139,13 +117,10 @@ func _maj_hud() -> void:
 func _on_objet_ajoute(_nom: String) -> void:
 	_maj_hud()
 	
-# --- Journal intime ---
 
 func _lire_journal() -> void:
-	# Après la réussite du premier minijeu
 	if GameState.minijeu_reussi("tri") and not GameState.a_drapeau("journal_cinema_lu"):
 		await Dialogue.jouer("journal_cinema")
 
-	# Après la réussite du deuxième minijeu
 	elif GameState.minijeu_reussi("cinema") and not GameState.a_drapeau("journal_karaoke_lu"):
 		await Dialogue.jouer("journal_karaoke")

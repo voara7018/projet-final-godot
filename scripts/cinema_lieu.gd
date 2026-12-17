@@ -1,5 +1,4 @@
 extends Lieu
-## Le mini-jeu du cinéma se termine sur la carte pour afficher le journal.
 
 func lancer_minijeu() -> void:
 	super.lancer_minijeu()
