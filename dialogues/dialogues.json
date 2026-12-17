@@ -153,5 +153,30 @@
       "Elle ne reconnaît presque plus son histoire avec papa.",
       "Je dois retrouver les trois photos qui pourront tout lui rappeler."
     ]
+  },
+  "cinema_arrivee": {
+    "nom": "June",
+    "lignes": [
+      "Me voilà au cinéma... Il est presque 16h30.",
+      "La lettre parlait d’un mouchoir et d’une bouée.",
+      "Je dois trouver l’affiche du film qui réunit ces deux indices."
+    ]
+  },
+  "cinema_revelation": {
+    "nom": "June",
+    "lignes": [
+      "C’est toi, mon admirateur secret ?",
+      "Garçon : Je voulais te voir depuis longtemps.",
+      "June : J’ai l’impression de te connaître... et pourtant, c’est notre première rencontre.",
+      "Garçon : Alors gardons un souvenir de ce moment."
+    ]
+  },
+  "cinema_karaoke": {
+    "nom": "Garçon",
+    "lignes": [
+      "On se retrouve ce soir au karaoké ?",
+      "June : Au karaoké ? D’accord, je viendrai !",
+      "Une nouvelle page de son journal m’attend là-bas."
+    ]
   }
 }

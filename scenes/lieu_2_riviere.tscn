@@ -1,41 +1,32 @@
 [gd_scene format=3 uid="uid://d3sgone2lx6ha"]
 
-[ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/cinema_lieu.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
 
-[node name="LieuRiviere" type="Node2D" unique_id=586500845]
+[node name="LieuCinema" type="Node2D"]
 script = ExtResource("1")
 nom_lieu = "cinema"
-titre = "Salle de cinéma"
-couleur_fond = Color(0.839, 0.918, 0.949, 1)
-dialogue_arrivee = "riviere_arrivee"
-minijeu_scene = "res://scenes/minijeux/minijeu_tri.tscn"
+titre = "Cinéma • Été 2000"
+couleur_fond = Color(0.22, 0.16, 0.23, 1)
+dialogue_arrivee = "cinema_arrivee"
+minijeu_scene = "res://scenes/minijeux/minijeu_cinema.tscn"
 minijeu_nom = "cinema"
 
-[node name="Depart" type="Marker2D" parent="." unique_id=1880024711]
+[node name="Depart" type="Marker2D" parent="."]
 position = Vector2(640, 540)
 
-[node name="Retour" parent="." unique_id=2087786565 instance=ExtResource("4")]
+[node name="Retour" parent="." instance=ExtResource("4")]
 position = Vector2(640, 664)
 destination = "res://scenes/carte.tscn"
 point_arrivee = "DepuisRiviere"
 libelle = "Retour à la carte"
 taille = Vector2(260, 90)
 
-[node name="PnjSoa" parent="." unique_id=1495180411 instance=ExtResource("3")]
-position = Vector2(380, 300)
-nom_affiche = "Soa"
-dialogue_id = "riviere_soa"
-dialogue_apres = "riviere_soa_apres"
-drapeau_apres = "minijeu_cinema_reussi"
-couleur = Color(0.18, 0.525, 0.671, 1)
-
-[node name="Borne" parent="." unique_id=1790165206 instance=ExtResource("5")]
+[node name="Borne" parent="." instance=ExtResource("5")]
 position = Vector2(920, 300)
-libelle = "Défi"
+libelle = "Entrer au cinéma"
 
-[node name="Joueur" parent="." unique_id=478741352 instance=ExtResource("2")]
+[node name="Joueur" parent="." instance=ExtResource("2")]
 position = Vector2(640, 540)
