@@ -2,21 +2,16 @@
   "fin_2050": {
     "nom": "June",
     "lignes": [
-      "Les trois photographies brillent soudainement...",
-      "Tout devient blanc...",
-      "2050.",
-      "Je suis de retour dans ma chambre.",
-      "Le journal de maman est toujours entre mes mains.",
-      "Mais cette fois, les trois photographies sont parfaitement visibles.",
-      "Je me précipite dans le salon pour les lui montrer.",
-      "Maman regarde les photos une à une.",
-      "Des larmes coulent sur ses joues.",
-      "Elle se souvient de la photo de classe...",
-      "De cette séance de cinéma...",
-      "Et de cette chanson qu'ils avaient chantée ensemble.",
-      "Elle se tourne vers papa et lui sourit.",
-      "Ces souvenirs sont enfin revenus.",
-      "Et moi, je n'oublierai jamais cet été 2000."
+      "Maman... regarde. J’ai retrouvé tes trois photos.",
+      "La photo de classe... ton premier rendez-vous... et votre chanson.",
+      "Mère : Cette robe... cette journée... Je me souviens de mes amies.",
+      "Mère : Et lui... c’est le garçon qui m’attendait au cinéma.",
+      "Mère : Nous avons chanté ensemble ce soir-là. C’était le début de notre histoire.",
+      "June : Tu te souviens de papa ?",
+      "Mère : Oui. De notre rencontre, de nos études, de notre mariage... de toute notre vie.",
+      "Mère : Merci de m’avoir ramenée jusqu’à ces souvenirs, June.",
+      "June : Je voulais simplement que tu retrouves votre histoire.",
+      "Sa mère la serre fort dans ses bras. Pour la première fois depuis longtemps, elle sourit avec sérénité."
     ],
     "pose_drapeau": "jeu_termine"
   },
@@ -177,6 +172,43 @@
       "On se retrouve ce soir au karaoké ?",
       "June : Au karaoké ? D’accord, je viendrai !",
       "Une nouvelle page de son journal m’attend là-bas."
+    ]
+  },
+  "karaoke_arrivee": {
+    "nom": "Présentateur",
+    "lignes": [
+      "Bienvenue au karaoké ! Ce soir, la scène est à toi.",
+      "June : Je ne sais pas si j’oserai chanter devant tout le monde...",
+      "Garçon : Je serai juste là. Tu peux le faire !",
+      "Présentateur : Choisis une chanson et suis les flèches au rythme de la musique !"
+    ]
+  },
+  "karaoke_photo": {
+    "nom": "June",
+    "lignes": [
+      "Je ne savais pas que maman aimait autant chanter...",
+      "Et cette chanson... elle restera notre souvenir."
+    ]
+  },
+  "journal_retour_2050": {
+    "nom": "Journal intime",
+    "lignes": [
+      "Les trois photos sont enfin réunies.",
+      "Chaque image a réveillé un morceau de son histoire.",
+      "Il est temps de retourner en 2050 et de montrer ces souvenirs à maman."
+    ],
+    "pose_drapeau": "journal_retour_2050_lu"
+  },
+  "karaoke_presentateur": {
+    "nom": "Présentateur",
+    "lignes": [
+      "Bienvenue ! Choisis ta chanson et amuse-toi sur scène."
+    ]
+  },
+  "karaoke_presentateur_apres": {
+    "nom": "Présentateur",
+    "lignes": [
+      "Tu as mis toute la salle d’accord. Quel beau souvenir !"
     ]
   }
 }
