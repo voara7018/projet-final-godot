@@ -39,4 +39,4 @@ func _nouvelle_partie() -> void:
 	GameState.reinitialiser()
 
 	# Lancer l'introduction
-	Transition.aller_vers("res://scenes/intro.tscn")
+	Transition.aller_vers("res://scenes/hopital.tscn")

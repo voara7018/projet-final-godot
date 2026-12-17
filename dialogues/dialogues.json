@@ -1,140 +1,157 @@
 {
-	  "fin_2050": {
-	"nom": "June",
-	"lignes": [
-	  "Les trois photographies brillent soudainement...",
-	  "Tout devient blanc...",
-	  "2050.",
-	  "Je suis de retour dans ma chambre.",
-	  "Le journal de maman est toujours entre mes mains.",
-	  "Mais cette fois, les trois photographies sont parfaitement visibles.",
-	  "Je me précipite dans le salon pour les lui montrer.",
-	  "Maman regarde les photos une à une.",
-	  "Des larmes coulent sur ses joues.",
-	  "Elle se souvient de la photo de classe...",
-	  "De cette séance de cinéma...",
-	  "Et de cette chanson qu'ils avaient chantée ensemble.",
-	  "Elle se tourne vers papa et lui sourit.",
-	  "Ces souvenirs sont enfin revenus.",
+  "fin_2050": {
+    "nom": "June",
+    "lignes": [
+      "Les trois photographies brillent soudainement...",
+      "Tout devient blanc...",
+      "2050.",
+      "Je suis de retour dans ma chambre.",
+      "Le journal de maman est toujours entre mes mains.",
+      "Mais cette fois, les trois photographies sont parfaitement visibles.",
+      "Je me précipite dans le salon pour les lui montrer.",
+      "Maman regarde les photos une à une.",
+      "Des larmes coulent sur ses joues.",
+      "Elle se souvient de la photo de classe...",
+      "De cette séance de cinéma...",
+      "Et de cette chanson qu'ils avaient chantée ensemble.",
+      "Elle se tourne vers papa et lui sourit.",
+      "Ces souvenirs sont enfin revenus.",
       "Et moi, je n'oublierai jamais cet été 2000."
-	],
-	"pose_drapeau": "jeu_termine"
+    ],
+    "pose_drapeau": "jeu_termine"
   },
-	"intro_2050": {
-	"nom": "June",
-	"lignes": [
-	  "Année 2050...",
-	  "Depuis l'accident de maman, tout a changé.",
-	  "Elle a oublié une partie de sa vie.",
-	  "Ses souvenirs de jeunesse, sa rencontre avec papa...",
-	  "Elle ne se souvient même plus de ce qui les a réunis.",
-	  "Aujourd'hui, elle envisage de le quitter.",
-	  "En fouillant dans ses affaires, j'ai retrouvé son ancien journal intime.",
-	  "Trois photographies effacées étaient glissées entre les pages.",
-	  "Si seulement je pouvais retrouver ces souvenirs...",
-	  "Mes paupières deviennent lourdes...",
-      "Qu'est-ce qui m'arrive ?"
-	],
-	"pose_drapeau": "intro_terminee"
+  "intro_2050": {
+    "nom": "June",
+    "lignes": [
+      "Dans les affaires de maman, je trouve son ancien journal.",
+      "Trois photos effacées sont cachées entre les pages.",
+      "Si je retrouve les souvenirs derrière ces photos, maman pourra peut-être se rappeler.",
+      "Mes paupières deviennent lourdes…"
+    ],
+    "pose_drapeau": "intro_terminee"
   },
-	"journal_cinema": {
-	"nom": "Journal intime",
-	"lignes": [
-	  "Cher journal...",
-	  "La photo de classe est enfin prise !",
-	  "J'ai reçu une lettre anonyme aujourd'hui.",
-	  "Une séance de cinéma à 16h30...",
-	  "Un mouchoir et une bouée. Qu'est-ce que cela signifie ?",
+  "journal_cinema": {
+    "nom": "Journal intime",
+    "lignes": [
+      "Cher journal...",
+      "La photo de classe est enfin prise !",
+      "J'ai reçu une lettre anonyme aujourd'hui.",
+      "Une séance de cinéma à 16h30...",
+      "Un mouchoir et une bouée. Qu'est-ce que cela signifie ?",
       "Je dois me rendre au cinéma."
-	],
-	"pose_drapeau": "journal_cinema_lu"
+    ],
+    "pose_drapeau": "journal_cinema_lu"
   },
-
   "journal_karaoke": {
-	"nom": "Journal intime",
-	"lignes": [
-	  "Cher journal...",
-	  "Je crois que cette rencontre restera gravée dans ma mémoire.",
-	  "Il m'a proposé de le rejoindre ce soir au karaoké.",
-	  "Je suis un peu nerveuse...",
+    "nom": "Journal intime",
+    "lignes": [
+      "Cher journal...",
+      "Je crois que cette rencontre restera gravée dans ma mémoire.",
+      "Il m'a proposé de le rejoindre ce soir au karaoké.",
+      "Je suis un peu nerveuse...",
       "Mais je ne veux manquer ça pour rien au monde !"
-	],
-	"pose_drapeau": "journal_karaoke_lu"
+    ],
+    "pose_drapeau": "journal_karaoke_lu"
   },
-	"carte_intro": {
-	"nom": "June",
-	"lignes": [
-	  "Été 2000...",
-	  "Attends... Où est-ce que je suis ?",
-	  "Ce téléphone à clapet... Ces vêtements...",
-	  "Mais... c'est le visage de maman dans le miroir !",
-	  "Je suis dans le corps de ma mère adolescente ?!",
-	  "Son journal intime est toujours avec moi.",
-	  "Ces trois photographies... Je dois retrouver les souvenirs qui leur correspondent.",
-	  "Commençons par sa chambre.",
+  "carte_intro": {
+    "nom": "June",
+    "lignes": [
+      "Été 2000...",
+      "Attends... Où est-ce que je suis ?",
+      "Ce téléphone à clapet... Ces vêtements...",
+      "Mais... c'est le visage de maman dans le miroir !",
+      "Je suis dans le corps de ma mère adolescente ?!",
+      "Son journal intime est toujours avec moi.",
+      "Ces trois photographies... Je dois retrouver les souvenirs qui leur correspondent.",
+      "Commençons par sa chambre.",
       "Utilise les flèches ou ZQSD pour te déplacer et E pour interagir."
-	]
+    ]
   },
   "marche_arrivee": {
-	"nom": "Narrateur",
-	"lignes": [
-	  "Le marché est en pleine effervescence.",
+    "nom": "Narrateur",
+    "lignes": [
+      "Le marché est en pleine effervescence.",
       "Rado semble avoir besoin d'aide pour trier sa marchandise."
-	]
+    ]
   },
   "marche_rado": {
-	"nom": "Rado",
-	"lignes": [
-	  "Bonjour ! Mes paniers sont tous mélangés.",
+    "nom": "Rado",
+    "lignes": [
+      "Bonjour ! Mes paniers sont tous mélangés.",
       "Va voir la borne « Défi » : trie les fruits mûrs à gauche, les abîmés à droite."
-	]
+    ]
   },
   "marche_rado_apres": {
-	"nom": "Rado",
-	"lignes": [
-	  "Merci, tu m'as sauvé la matinée !",
+    "nom": "Rado",
+    "lignes": [
+      "Merci, tu m'as sauvé la matinée !",
       "Prends cette clé de bois. Elle ouvrira le chemin de la rivière."
-	],
-	"donne_objet": "Clé de bois"
+    ],
+    "donne_objet": "Clé de bois"
   },
   "riviere_arrivee": {
-	"nom": "Narrateur",
-	"lignes": [
+    "nom": "Narrateur",
+    "lignes": [
       "L'eau coule doucement. Soa pêche sur la berge."
-	]
+    ]
   },
   "riviere_soa": {
-	"nom": "Soa",
-	"lignes": [
+    "nom": "Soa",
+    "lignes": [
       "Les poissons ne mordent plus. Peux-tu m'aider à trier mes prises ?"
-	]
+    ]
   },
   "riviere_soa_apres": {
-	"nom": "Soa",
-	"lignes": [
-	  "Bravo ! Voici une plume de héron, un porte-bonheur.",
+    "nom": "Soa",
+    "lignes": [
+      "Bravo ! Voici une plume de héron, un porte-bonheur.",
       "Tojo t'attend en haut de la colline."
-	],
-	"donne_objet": "Plume de héron"
+    ],
+    "donne_objet": "Plume de héron"
   },
   "colline_arrivee": {
-	"nom": "Narrateur",
-	"lignes": [
+    "nom": "Narrateur",
+    "lignes": [
       "Le vent souffle fort au sommet. Tojo regarde l'horizon."
-	]
+    ]
   },
   "colline_tojo": {
-	"nom": "Tojo",
-	"lignes": [
+    "nom": "Tojo",
+    "lignes": [
       "Tu as fait un long chemin. Un dernier défi, et l'histoire est complète."
-	]
+    ]
   },
   "colline_tojo_apres": {
-	"nom": "Tojo",
-	"lignes": [
-	  "Tu as réuni tous les indices.",
+    "nom": "Tojo",
+    "lignes": [
+      "Tu as réuni tous les indices.",
       "Voici la fin de cet exemple. À vous d'écrire la vraie histoire !"
-	],
-	"pose_drapeau": "fin_jeu"
+    ],
+    "pose_drapeau": "fin_jeu"
+  },
+  "chambre_arrivee": {
+    "nom": "June",
+    "lignes": [
+      "C’est la chambre de maman en 2000 !",
+      "Sa meilleure amie lui demande une tenue des années 2000 pour la photo de classe.",
+      "Je dois retrouver les bons vêtements. La lettre est près du bureau."
+    ]
+  },
+  "lettre_admirateur": {
+    "nom": "June",
+    "lignes": [
+      "Une autre lettre était glissée sous les vêtements...",
+      "« Rendez-vous au cinéma à 16h30. Apporte un mouchoir et une bouée. »",
+      "Un admirateur secret ? Je dois découvrir qui m'attend au cinéma."
+    ]
+  },
+  "hopital_2050": {
+    "nom": "Narrateur",
+    "lignes": [
+      "2050. Maman est à l’hôpital après un accident.",
+      "Elle a perdu une grande partie de ses souvenirs.",
+      "Elle ne reconnaît presque plus son histoire avec papa.",
+      "Je dois retrouver les trois photos qui pourront tout lui rappeler."
+    ]
   }
 }

@@ -21,6 +21,7 @@ extends Node2D
 @export var dialogue_arrivee := ""
 @export_file("*.tscn") var minijeu_scene := ""
 @export var minijeu_nom := ""
+@export var lancer_minijeu_auto := true
 @export var taille_ecran := Vector2(1280, 720)
 
 var _label_hud: Label
@@ -62,7 +63,7 @@ func _sequence_arrivee() -> void:
 		await _lire_journal()
 
 	# Lancement automatique du minijeu
-	if minijeu_scene != "" and not GameState.minijeu_tente(minijeu_nom):
+	if lancer_minijeu_auto and minijeu_scene != "" and not GameState.minijeu_tente(minijeu_nom):
 		lancer_minijeu()
 
 

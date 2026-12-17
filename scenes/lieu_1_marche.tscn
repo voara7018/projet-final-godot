@@ -1,41 +1,33 @@
 [gd_scene format=3 uid="uid://dwkt4o3eph4j0"]
 
-[ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/chambre.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="4"]
 
 [node name="LieuMarche" type="Node2D" unique_id=1266720819]
 script = ExtResource("1")
 nom_lieu = "chambre"
-titre = "Chanmbre de maman"
+titre = "Chambre de maman"
 couleur_fond = Color(0.961, 0.902, 0.784, 1)
-dialogue_arrivee = "marche_arrivee"
+dialogue_arrivee = "chambre_arrivee"
 minijeu_scene = "res://scenes/minijeux/minijeu_tri.tscn"
 minijeu_nom = "tri"
+lancer_minijeu_auto = false
 
 [node name="Depart" type="Marker2D" parent="." unique_id=145266414]
-position = Vector2(640, 540)
+position = Vector2(640, 600)
 
-[node name="Retour" parent="." unique_id=2045543734 instance=ExtResource("4")]
+[node name="Retour" parent="." unique_id=2045543734 instance=ExtResource("3")]
 position = Vector2(640, 664)
 destination = "res://scenes/carte.tscn"
 point_arrivee = "DepuisMarche"
 libelle = "Retour à la carte"
 taille = Vector2(260, 90)
 
-[node name="PnjRado" parent="." unique_id=510362653 instance=ExtResource("3")]
-position = Vector2(380, 300)
-nom_affiche = "Rado"
-dialogue_id = "marche_rado"
-dialogue_apres = "marche_rado_apres"
-drapeau_apres = "minijeu_tri_reussi"
-couleur = Color(0.894, 0.341, 0.18, 1)
-
-[node name="Borne" parent="." unique_id=1790327234 instance=ExtResource("5")]
-position = Vector2(920, 300)
-libelle = "Défi"
+[node name="Borne" parent="." unique_id=1790327234 instance=ExtResource("4")]
+position = Vector2(820, 350)
+libelle = "Lire la lettre"
 
 [node name="Joueur" parent="." unique_id=396838593 instance=ExtResource("2")]
-position = Vector2(640, 540)
+position = Vector2(640, 600)
