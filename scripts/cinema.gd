@@ -141,6 +141,16 @@ func _jouer_son(chemin: String) -> void:
 			_son.play()
 
 
+const TEX_AFFICHES := [
+	preload("res://assets/cinema/ui/affiche_0.png"),
+	preload("res://assets/cinema/ui/affiche_1.png"),
+	preload("res://assets/cinema/ui/affiche_2.png"),
+	preload("res://assets/cinema/ui/affiche_3.png"),
+]
+const TEX_REVELATION := preload("res://assets/cinema/ui/revelation.png")
+const TEX_PHOTO_REVELATION := preload("res://assets/cinema/ui/photo_revelation.png")
+
+
 func _draw() -> void:
 	_dessiner_fond_cinema()
 	if _mode == "choix":
@@ -153,34 +163,26 @@ func _draw() -> void:
 		draw_rect(Rect2(0, 0, 1280, 720), Color(1, 1, 1, minf(0.95, _flash * 1.8)))
 
 
+const TEX_MUR_BORD := preload("res://assets/cinema/mur_bord.png")
+const TEX_TAPIS_ROUGE := preload("res://assets/cinema/tapis_rouge.png")
+const TEX_ECRAN := preload("res://assets/cinema/ecran.png")
+const TEX_RIDEAU := preload("res://assets/cinema/rideau_mur.png")
+const TEX_LAMPE := preload("res://assets/cinema/lampe_mur.png")
+
+
 func _dessiner_fond_cinema() -> void:
-	# Mur, sol et moulures du cinéma des années 2000.
-	draw_rect(Rect2(0, 0, 1280, 720), Color("#342B3B"))
-	draw_rect(Rect2(0, 0, 1280, 610), Color("#59404C"))
-	draw_rect(Rect2(0, 610, 1280, 110), Color("#342D39"))
-	for x in range(0, 1280, 80):
-		draw_line(Vector2(x, 610), Vector2(x - 35, 720), Color("#514451"), 2.0)
-	draw_rect(Rect2(0, 110, 1280, 12), Color("#D7A66B"))
-	draw_rect(Rect2(0, 600, 1280, 10), Color("#D7A66B"))
-	# Enseigne lumineuse.
-	draw_rect(Rect2(360, 35, 560, 95), Color("#261F2C"))
-	draw_rect(Rect2(370, 45, 540, 75), Color("#8E4059"))
-	draw_string(ThemeDB.fallback_font, Vector2(420, 96), "CINÉMA • ÉTÉ 2000", HORIZONTAL_ALIGNMENT_CENTER, 440, 36, Color("#FFF0C9"))
-	# Guirlande d'ampoules.
-	for x in range(390, 910, 32):
-		draw_circle(Vector2(x, 43), 4, Color("#F7D98E"))
-	# Comptoir latéral et bobines décoratives.
-	draw_rect(Rect2(25, 170, 82, 360), Color("#7B4B4B"))
-	draw_rect(Rect2(35, 185, 62, 330), Color("#C18B67"))
-	draw_circle(Vector2(66, 265), 25, Color("#E7C58A"))
-	draw_circle(Vector2(66, 265), 12, Color("#7B4B4B"))
-	draw_circle(Vector2(66, 390), 25, Color("#E7C58A"))
-	draw_circle(Vector2(66, 390), 12, Color("#7B4B4B"))
-	# Appliques murales.
-	for x in [175, 1100]:
-		draw_rect(Rect2(x, 145, 30, 70), Color("#D49B65"))
-		draw_circle(Vector2(x + 15, 180), 20, Color(1.0, 0.78, 0.48, 0.25))
-	# Bandeau inférieur.
+	# Mur bordé et moquette rouge du tileset cinéma
+	DecorTileset.mosaique(self, TEX_MUR_BORD, Rect2(0, 0, 1280, 610))
+	DecorTileset.mosaique(self, TEX_TAPIS_ROUGE, Rect2(0, 610, 1280, 110))
+	# Écran, rideaux et appliques
+	DecorTileset.sprite(self, TEX_ECRAN, Vector2(444, 10), Vector2(392, 144))
+	draw_string(ThemeDB.fallback_font, Vector2(444, 96), "CINÉMA • ÉTÉ 2000",
+			HORIZONTAL_ALIGNMENT_CENTER, 392, 24, Color("#3E1A2A"))
+	DecorTileset.sprite(self, TEX_RIDEAU, Vector2(20, 170), Vector2(128, 272))
+	DecorTileset.sprite(self, TEX_RIDEAU, Vector2(1132, 170), Vector2(128, 272))
+	DecorTileset.sprite(self, TEX_LAMPE, Vector2(165, 140), Vector2(72, 32))
+	DecorTileset.sprite(self, TEX_LAMPE, Vector2(1043, 140), Vector2(72, 32))
+	# Bandeau inférieur
 	draw_rect(Rect2(105, 650, 1070, 48), Color(0.12, 0.09, 0.16, 0.9))
 	draw_string(ThemeDB.fallback_font, Vector2(130, 680), "← / →  CHANGER D'AFFICHE                         E  CONFIRMER", HORIZONTAL_ALIGNMENT_CENTER, 1020, 22, Color("#FFF2DB"))
 
@@ -210,34 +212,9 @@ func _dessiner_selection_films() -> void:
 		draw_string(ThemeDB.fallback_font, Vector2(1040, 171), "Indice du ticket : L", HORIZONTAL_ALIGNMENT_CENTER, 170, 18, Color("#49364B"))
 
 
-func _dessiner_illustration_film(rect: Rect2, index: int, accent: Color) -> void:
-	var centre: Vector2 = rect.position + Vector2(rect.size.x / 2.0, 125)
-	match index:
-		0:
-			# Couple devant la mer et vagues.
-			draw_circle(centre + Vector2(0, -25), 72, Color("#F2BFA9"))
-			for n in range(3):
-				draw_arc(centre + Vector2(0, 35 + n * 13), 65 + n * 10, 0.0, PI, 24, Color("#E7F0E9"), 5.0)
-			_dessiner_silhouette_simple(centre + Vector2(-30, 5), Color("#493C55"), accent)
-			_dessiner_silhouette_simple(centre + Vector2(32, 5), Color("#8B4E61"), Color("#F7D4B4"))
-		1:
-			# Paris, soleil et ballon.
-			draw_circle(centre + Vector2(0, -30), 65, Color("#F8D88A"))
-			draw_colored_polygon(PackedVector2Array([centre + Vector2(-75, 75), centre + Vector2(-45, -5), centre + Vector2(-15, 75)]), Color("#8D5D56"))
-			draw_colored_polygon(PackedVector2Array([centre + Vector2(-10, 75), centre + Vector2(25, -65), centre + Vector2(62, 75)]), Color("#A96B5B"))
-			draw_circle(centre + Vector2(62, -45), 18, Color("#F2A3A3"))
-		2:
-			# Planète et étoiles.
-			draw_circle(centre, 76, Color("#8D85C7"))
-			draw_arc(centre, 98, 0.2, 5.6, 48, accent, 9.0)
-			for point in [Vector2(-75, -55), Vector2(68, -70), Vector2(75, 50), Vector2(-55, 60)]:
-				draw_circle(centre + point, 5, Color.WHITE)
-		3:
-			# Phare et lune.
-			draw_circle(centre + Vector2(55, -58), 28, Color("#F4E4B0"))
-			draw_rect(Rect2(centre + Vector2(-25, -50), Vector2(50, 150)), Color("#E9E0C8"))
-			draw_colored_polygon(PackedVector2Array([centre + Vector2(-40, -50), centre + Vector2(0, -105), centre + Vector2(40, -50)]), Color("#A85B58"))
-			draw_line(centre + Vector2(-70, 15), centre + Vector2(70, 15), accent, 6.0)
+func _dessiner_illustration_film(rect: Rect2, index: int, _accent: Color) -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	draw_texture_rect(TEX_AFFICHES[clampi(index, 0, TEX_AFFICHES.size() - 1)], Rect2(rect.position, Vector2(220, 264)), false)
 
 
 func _dessiner_silhouette_simple(position_personnage: Vector2, cheveux: Color, vetement: Color) -> void:
@@ -248,17 +225,11 @@ func _dessiner_silhouette_simple(position_personnage: Vector2, cheveux: Color, v
 
 
 func _dessiner_revelation() -> void:
-	# Rideau de cinéma et scène romantique.
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	draw_rect(Rect2(95, 145, 1090, 460), Color("#211B2A"))
-	draw_rect(Rect2(120, 170, 1040, 410), Color("#F1D7B2"))
-	_dessiner_ovale(Vector2(640, 560), Vector2(340, 42), Color(0.15, 0.11, 0.16, 0.22))
-	_dessiner_personnage(Vector2(535, 290), false)
-	_dessiner_personnage(Vector2(745, 290), true)
+	draw_texture_rect(TEX_REVELATION, Rect2(120, 170, 1040, 410), false)
 	if _mode == "photo":
-		draw_rect(Rect2(390, 125, 500, 420), Color("#FFF8E9"))
-		draw_rect(Rect2(410, 145, 460, 330), Color("#E6C7B1"))
-		_dessiner_personnage(Vector2(565, 220), false)
-		_dessiner_personnage(Vector2(715, 220), true)
+		draw_texture_rect(TEX_PHOTO_REVELATION, Rect2(390, 125, 500, 420), false)
 		draw_string(ThemeDB.fallback_font, Vector2(420, 510), "ÉTÉ 2000 • UN SOUVENIR À DEUX", HORIZONTAL_ALIGNMENT_CENTER, 440, 20, Color("#5B4050"))
 		draw_string(ThemeDB.fallback_font, Vector2(160, 630), _message, HORIZONTAL_ALIGNMENT_CENTER, 960, 25, Color("#FFF0D6"))
 	else:

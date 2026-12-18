@@ -241,33 +241,37 @@ func _draw() -> void:
 		draw_rect(Rect2(0, 0, 1280, 720), Color(1, 1, 1, minf(0.9, _flash_temps * 1.4)))
 
 
+const TEX_PHOTO_KARAOKE := preload("res://assets/karaoke/photo/photo_karaoke.png")
+const TEX_PUBLIC := preload("res://assets/karaoke/photo/public.png")
+const TEX_BRIQUE := preload("res://assets/karaoke/brique.png")
+const TEX_MUR_BORD := preload("res://assets/karaoke/mur_bord.png")
+const TEX_SOL_PASTEL := preload("res://assets/karaoke/sol_pastel.png")
+const TEX_SCENE := preload("res://assets/karaoke/scene.png")
+const TEX_PILL_LED := preload("res://assets/karaoke/pill_led.png")
+const TEX_SPOT := preload("res://assets/karaoke/spot.png")
+const TEX_ENCEINTE := preload("res://assets/karaoke/enceinte.png")
+const TEX_HAUT_PARLEUR := preload("res://assets/karaoke/haut_parleur_rond.png")
+
+
 func _dessiner_salle() -> void:
-	draw_rect(Rect2(0, 0, 1280, 720), Color("#211C35"))
-	draw_rect(Rect2(0, 0, 1280, 430), Color("#39264E"))
-	draw_rect(Rect2(0, 430, 1280, 290), Color("#191827"))
-	# Scène et rideaux
-	draw_rect(Rect2(120, 70, 1040, 370), Color("#583A65"))
-	draw_rect(Rect2(145, 92, 990, 330), Color("#29233F"))
-	draw_rect(Rect2(110, 70, 40, 370), Color("#A84D70"))
-	draw_rect(Rect2(1130, 70, 40, 370), Color("#A84D70"))
-	# Écran lumineux
-	draw_rect(Rect2(385, 105, 510, 88), Color("#F4C8D9"))
+	# Mur de briques, bordure et sol pastel du tileset karaoké
+	DecorTileset.mosaique(self, TEX_BRIQUE, Rect2(0, 0, 1280, 430))
+	DecorTileset.mosaique(self, TEX_MUR_BORD, Rect2(0, 430, 1280, 40))
+	DecorTileset.mosaique(self, TEX_SOL_PASTEL, Rect2(0, 470, 1280, 250))
+	# Scène, enseigne lumineuse et spots
+	DecorTileset.sprite(self, TEX_SCENE, Vector2(544, 300))
+	DecorTileset.sprite(self, TEX_PILL_LED, Vector2(385, 105), Vector2(510, 88))
 	draw_string(ThemeDB.fallback_font, Vector2(455, 160), "SUMMER KARAOKE", HORIZONTAL_ALIGNMENT_CENTER, 370, 32, Color("#53334F"))
-	# Spots colorés
 	for point in [Vector2(235, 65), Vector2(640, 55), Vector2(1045, 65)]:
-		draw_circle(point, 22, Color("#F5C96D", 0.75))
-		draw_circle(point, 9, Color("#FFF4C5"))
-	# Enceintes et podium
-	draw_rect(Rect2(55, 250, 100, 185), Color("#161522"))
-	draw_rect(Rect2(1125, 250, 100, 185), Color("#161522"))
-	draw_circle(Vector2(105, 320), 32, Color("#645A78"))
-	draw_circle(Vector2(1175, 320), 32, Color("#645A78"))
-	draw_rect(Rect2(270, 400, 740, 38), Color("#D89AB8"))
+		DecorTileset.sprite(self, TEX_SPOT, point - Vector2(26, 26))
+	# Enceintes et haut-parleurs
+	DecorTileset.sprite(self, TEX_ENCEINTE, Vector2(55, 250), Vector2(100, 185))
+	DecorTileset.sprite(self, TEX_ENCEINTE, Vector2(1125, 250), Vector2(100, 185))
+	DecorTileset.sprite(self, TEX_HAUT_PARLEUR, Vector2(81, 296))
+	DecorTileset.sprite(self, TEX_HAUT_PARLEUR, Vector2(1151, 296))
 	# Public stylisé
-	for i in range(11):
-		var x := 95.0 + float(i) * 110.0
-		var y := 620.0 + float(i % 2) * 18.0
-		_dessiner_personnage(Vector2(x, y), i % 2 == 0, true)
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	draw_texture_rect(TEX_PUBLIC, Rect2(0, 580, 1280, 140), false)
 	# Micro sur pied
 	draw_line(Vector2(640, 365), Vector2(640, 420), Color("#D8DCE7"), 5.0)
 	draw_line(Vector2(640, 420), Vector2(615, 430), Color("#D8DCE7"), 4.0)
@@ -291,6 +295,7 @@ func _dessiner_choix_chanson() -> void:
 
 
 func _dessiner_jeu() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	draw_string(ThemeDB.fallback_font, Vector2(90, 48), str(_chanson["titre"]) + " • " + str(_chanson["difficulte"]), HORIZONTAL_ALIGNMENT_LEFT, 700, 27, Color("#FFF0C5"))
 	_dessiner_coeurs()
 	draw_rect(Rect2(420, 500, 440, 38), Color("#F4D18A", 0.24))
@@ -309,7 +314,10 @@ func _dessiner_jeu() -> void:
 		var x := 500.0 + float(i) * 92.0
 		_dessiner_fleche(Vector2(x, Y_VALIDATION), direction, Color("#FFF0B5"), 24.0)
 	if _feedback_temps > 0.0:
-		draw_string(ThemeDB.fallback_font, Vector2(400, 455), _feedback, HORIZONTAL_ALIGNMENT_CENTER, 480, 30, Color("#FFE5A8"))
+		var tex: Texture2D = TEX_PERFECT if _feedback == "PERFECT !" else TEX_MISS
+		var largeur := HAUTEUR_FEEDBACK * float(tex.get_width()) / float(tex.get_height())
+		var alpha := minf(1.0, _feedback_temps * 3.0)
+		draw_texture_rect(tex, Rect2(640.0 - largeur * 0.5, 455.0 - HAUTEUR_FEEDBACK * 0.5, largeur, HAUTEUR_FEEDBACK), false, Color(1, 1, 1, alpha))
 	draw_string(ThemeDB.fallback_font, Vector2(350, 680), "Utilise les flèches directionnelles au bon moment !", HORIZONTAL_ALIGNMENT_CENTER, 580, 20, Color.WHITE)
 
 
@@ -336,12 +344,8 @@ func _dessiner_reussite() -> void:
 
 
 func _dessiner_photo() -> void:
-	draw_rect(Rect2(260, 105, 760, 500), Color("#FFF5E5"))
-	draw_rect(Rect2(285, 130, 710, 425), Color("#D9B5C4"))
-	for i in range(7):
-		_dessiner_personnage(Vector2(380.0 + float(i) * 85.0, 360), i % 2 == 0, true)
-	_dessiner_personnage(Vector2(570, 250), false, false)
-	_dessiner_personnage(Vector2(710, 250), true, false)
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	draw_texture_rect(TEX_PHOTO_KARAOKE, Rect2(260, 105, 760, 500), false)
 	draw_string(ThemeDB.fallback_font, Vector2(330, 585), "ÉTÉ 2000 • NOTRE PREMIÈRE CHANSON", HORIZONTAL_ALIGNMENT_CENTER, 620, 22, Color("#563C55"))
 
 
@@ -371,23 +375,24 @@ func _x_piste(direction: String) -> float:
 	return 640.0
 
 
-func _dessiner_fleche(position_p: Vector2, direction: String, couleur: Color, taille: float) -> void:
-	var vecteur := Vector2.ZERO
-	match direction:
-		"gauche": vecteur = Vector2.LEFT
-		"droite": vecteur = Vector2.RIGHT
-		"haut": vecteur = Vector2.UP
-		"bas": vecteur = Vector2.DOWN
-	var perpendiculaire := Vector2(-vecteur.y, vecteur.x)
-	var debut := position_p - vecteur * taille * 0.65
-	var pointe := position_p + vecteur * taille * 0.75
-	draw_line(debut, pointe, couleur, 9.0)
-	var points := PackedVector2Array([
-		pointe,
-		pointe - vecteur * taille * 0.55 + perpendiculaire * taille * 0.48,
-		pointe - vecteur * taille * 0.55 - perpendiculaire * taille * 0.48
-	])
-	draw_colored_polygon(points, couleur)
+const TEX_FLECHES := {
+	"haut": preload("res://assets/karaoke/ui/fleche_haut.png"),
+	"droite": preload("res://assets/karaoke/ui/fleche_droite.png"),
+	"bas": preload("res://assets/karaoke/ui/fleche_bas.png"),
+	"gauche": preload("res://assets/karaoke/ui/fleche_gauche.png"),
+}
+const TEX_PERFECT := preload("res://assets/karaoke/ui/perfect.png")
+const TEX_MISS := preload("res://assets/karaoke/ui/miss.png")
+const FACTEUR_TAILLE_FLECHE := 2.4
+const HAUTEUR_FEEDBACK := 80.0
+
+
+func _dessiner_fleche(position_p: Vector2, direction: String, _couleur: Color, taille: float) -> void:
+	var tex: Texture2D = TEX_FLECHES.get(direction)
+	if tex == null:
+		return
+	var cote := taille * FACTEUR_TAILLE_FLECHE
+	draw_texture_rect(tex, Rect2(position_p - Vector2(cote, cote) * 0.5, Vector2(cote, cote)), false)
 
 
 func _dessiner_ovale(centre: Vector2, rayons: Vector2, couleur: Color) -> void:

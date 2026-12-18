@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://d3sgone2lx6ha"]
 
-[ext_resource type="Script" path="res://scripts/cinema_lieu.gd" id="1"]
+[ext_resource type="Script" uid="uid://bjr02n07kn0u6" path="res://scripts/cinema_lieu.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+[ext_resource type="AudioStream" uid="uid://b4ejmfkjb1uni" path="res://assets/sons/piano_music-charlie-chaplin-music-115443.mp3" id="5_baqls"]
+[ext_resource type="Script" uid="uid://dktnqyvbuf5gw" path="res://scripts/musique_carte.gd" id="6_ybwm5"]
 
-[node name="LieuCinema" type="Node2D"]
+[node name="LieuCinema" type="Node2D" unique_id=1723231263]
 script = ExtResource("1")
 nom_lieu = "cinema"
 titre = "Cinéma • Été 2000"
@@ -14,19 +16,23 @@ dialogue_arrivee = "cinema_arrivee"
 minijeu_scene = "res://scenes/minijeux/minijeu_cinema.tscn"
 minijeu_nom = "cinema"
 
-[node name="Depart" type="Marker2D" parent="."]
+[node name="Depart" type="Marker2D" parent="." unique_id=1407524674]
 position = Vector2(640, 540)
 
-[node name="Retour" parent="." instance=ExtResource("4")]
+[node name="Retour" parent="." unique_id=182759766 instance=ExtResource("4")]
 position = Vector2(640, 664)
 destination = "res://scenes/carte.tscn"
 point_arrivee = "DepuisRiviere"
 libelle = "Retour à la carte"
 taille = Vector2(260, 90)
 
-[node name="Borne" parent="." instance=ExtResource("5")]
-position = Vector2(920, 300)
+[node name="Borne" parent="." unique_id=2771612 instance=ExtResource("5")]
+position = Vector2(1180, 160)
 libelle = "Entrer au cinéma"
 
-[node name="Joueur" parent="." instance=ExtResource("2")]
+[node name="Joueur" parent="." unique_id=1280546827 instance=ExtResource("2")]
 position = Vector2(640, 540)
+
+[node name="musqiue" type="AudioStreamPlayer" parent="." unique_id=2104435792]
+stream = ExtResource("5_baqls")
+script = ExtResource("6_ybwm5")

@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://dwkt4o3eph4j0"]
 
-[ext_resource type="Script" path="res://scripts/chambre.gd" id="1"]
+[ext_resource type="Script" uid="uid://bcmstefww2f4n" path="res://scripts/chambre.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="AudioStream" uid="uid://chssgrl2s0asw" path="res://assets/sons/zephiramusic-vintage-lofi-612037.mp3" id="2_cxm4h"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="4"]
+[ext_resource type="Script" uid="uid://dktnqyvbuf5gw" path="res://scripts/musique_carte.gd" id="5_musique"]
 
 [node name="LieuMarche" type="Node2D" unique_id=1266720819]
 script = ExtResource("1")
@@ -14,6 +16,11 @@ dialogue_arrivee = "chambre_arrivee"
 minijeu_scene = "res://scenes/minijeux/minijeu_tri.tscn"
 minijeu_nom = "tri"
 lancer_minijeu_auto = false
+
+[node name="Musique" type="AudioStreamPlayer" parent="." unique_id=2144962219]
+stream = ExtResource("2_cxm4h")
+volume_db = -1.0
+script = ExtResource("5_musique")
 
 [node name="Depart" type="Marker2D" parent="." unique_id=145266414]
 position = Vector2(640, 600)

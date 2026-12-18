@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://assets/carte/carte_fond.png" id="4_fond"]
+[ext_resource type="Script" path="res://scripts/musique_carte.gd" id="5_musique"]
+[ext_resource type="AudioStream" path="res://assets/sons/musique_carte.mp3" id="6_musique"]
 
 [node name="Carte" type="Node2D" unique_id=1627134251]
 script = ExtResource("1")
@@ -10,6 +13,18 @@ nom_lieu = "carte"
 titre = "La carte"
 couleur_fond = Color(0.953, 0.937, 0.902, 1)
 dialogue_arrivee = "carte_intro"
+
+[node name="Fond" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("4_fond")
+centered = false
+scale = Vector2(4, 4)
+
+[node name="Musique" type="AudioStreamPlayer" parent="."]
+script = ExtResource("5_musique")
+stream = ExtResource("6_musique")
+volume_db = -4.0
 
 [node name="Depart" type="Marker2D" parent="." unique_id=1124538240]
 position = Vector2(640, 600)
@@ -27,6 +42,7 @@ position = Vector2(1020, 400)
 position = Vector2(260, 230)
 destination = "res://scenes/lieu_1_marche.tscn"
 libelle = "Chambre"
+sprite_chemin = "res://assets/carte/chambre.png"
 message_bloque = "Je dois retrouver ma chambre."
 taille = Vector2(220, 150)
 
@@ -34,6 +50,7 @@ taille = Vector2(220, 150)
 position = Vector2(640, 230)
 destination = "res://scenes/lieu_2_riviere.tscn"
 libelle = "Cinéma"
+sprite_chemin = "res://assets/carte/cinema.png"
 drapeau_requis = "journal_cinema_lu"
 message_bloque = "Je dois d'abord retrouver mon premier souvenir et consulter mon journal."
 taille = Vector2(220, 150)
@@ -42,6 +59,7 @@ taille = Vector2(220, 150)
 position = Vector2(1020, 230)
 destination = "res://scenes/lieu_3_colline.tscn"
 libelle = "Karaoké"
+sprite_chemin = "res://assets/carte/karaoke.png"
 drapeau_requis = "journal_karaoke_lu"
 message_bloque = "Mon journal ne m'a pas encore révélé la prochaine destination."
 taille = Vector2(220, 150)

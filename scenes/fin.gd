@@ -31,32 +31,40 @@ func _ready() -> void:
 	_creer_bouton_menu()
 
 
-func _draw() -> void:
-	# Salon de la maison en 2050.
-	draw_rect(Rect2(0, 0, 1280, 720), Color("#E8DDD4"))
-	draw_rect(Rect2(0, 0, 1280, 500), Color("#F5EDE5"))
-	draw_rect(Rect2(0, 500, 1280, 220), Color("#B89A8B"))
-	draw_rect(Rect2(85, 85, 300, 245), Color("#B7D7D9"))
-	draw_rect(Rect2(105, 105, 260, 205), Color("#D7ECE5"))
-	draw_line(Vector2(235, 105), Vector2(235, 310), Color.WHITE, 7.0)
-	draw_line(Vector2(105, 205), Vector2(365, 205), Color.WHITE, 7.0)
-	draw_rect(Rect2(870, 390, 300, 120), Color("#92796E"))
-	draw_rect(Rect2(850, 365, 340, 35), Color("#C5A99A"))
+const TEX_SALON := preload("res://assets/fin/fin_salon.png")
+const TEX_PHOTOS := [
+	preload("res://assets/fin/photo_0.png"),
+	preload("res://assets/fin/photo_1.png"),
+	preload("res://assets/fin/photo_2.png"),
+]
+const TEX_PANNEAU_CREME := preload("res://assets/tri/panneau_creme.png")
+const TEX_PANNEAU_SOMBRE := preload("res://assets/tri/panneau_sombre.png")
+const TEX_PANNEAU_OR := preload("res://assets/tri/panneau_or.png")
 
-	# June et sa mère, silhouettes 2D de remplacement.
-	_dessiner_personne(Vector2(475, 390), Color("#E88EAF"), Color("#49313B"))
-	_dessiner_personne(Vector2(790, 390), Color("#8FAFC1"), Color("#5A473F"))
+
+## Cadre pixel 9-slice (bordure de 4 px), comme dans le minijeu de tri.
+func _boite(texture: Texture2D) -> StyleBoxTexture:
+	var style := StyleBoxTexture.new()
+	style.texture = texture
+	style.texture_margin_left = 4.0
+	style.texture_margin_right = 4.0
+	style.texture_margin_top = 4.0
+	style.texture_margin_bottom = 4.0
+	return style
+
+
+func _draw() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	# Salon de la maison en 2050, avec June et sa mère.
+	draw_texture_rect(TEX_SALON, Rect2(0, 0, 1280, 720), false)
 
 	# Le cadre représente la photo réellement obtenue, identifiée par GameState.
 	var noms := ["PHOTO 1 • PHOTO DE CLASSE", "PHOTO 2 • AU CINÉMA", "PHOTO 3 • AU KARAOKÉ"]
-	var couleurs := [Color("#E7B9C9"), Color("#86B7C3"), Color("#D8B06F")]
-	draw_rect(Rect2(480, 65, 320, 265), Color("#FFF9EF"))
-	draw_rect(Rect2(495, 80, 290, 205), couleurs[_photo_index])
-	_dessiner_souvenir(_photo_index)
+	draw_texture_rect(TEX_PHOTOS[_photo_index], Rect2(480, 65, 320, 264), false)
 	draw_string(ThemeDB.fallback_font, Vector2(500, 315), noms[_photo_index], HORIZONTAL_ALIGNMENT_CENTER, 280, 17, Color("#59434A"))
 
 	if _fin_affichee:
-		draw_rect(Rect2(280, 35, 720, 55), Color("#FFF9EF", 0.92))
+		draw_style_box(_boite(TEX_PANNEAU_CREME), Rect2(280, 35, 720, 55))
 		draw_string(ThemeDB.fallback_font, Vector2(320, 72), "SUMMER 2000 • LES SOUVENIRS RESTENT", HORIZONTAL_ALIGNMENT_CENTER, 640, 26, Color("#6D4A58"))
 
 
@@ -115,6 +123,13 @@ func _creer_bouton_menu() -> void:
 	bouton.size = Vector2(240, 54)
 	bouton.position = Vector2(520, 625)
 	bouton.add_theme_font_size_override("font_size", 22)
+	bouton.add_theme_stylebox_override("normal", _boite(TEX_PANNEAU_OR))
+	bouton.add_theme_stylebox_override("focus", _boite(TEX_PANNEAU_OR))
+	bouton.add_theme_stylebox_override("hover", _boite(TEX_PANNEAU_CREME))
+	bouton.add_theme_stylebox_override("pressed", _boite(TEX_PANNEAU_SOMBRE))
+	bouton.add_theme_color_override("font_color", Color("#3A2440"))
+	bouton.add_theme_color_override("font_hover_color", Color("#3A2440"))
+	bouton.add_theme_color_override("font_pressed_color", Color.WHITE)
 	add_child(bouton)
 	bouton.pressed.connect(_retour_menu)
 	bouton.grab_focus()

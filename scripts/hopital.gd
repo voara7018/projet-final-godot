@@ -1,7 +1,32 @@
 extends Node2D
 
+## Chambre d'hôpital 2050 : fond pixel art cyberpunk (assets/hopital/) dessiné
+## à la résolution 320×180 et agrandi ×4. Par-dessus : pluie derrière la fenêtre,
+## ECG qui défile sur le moniteur et enseigne néon qui clignote.
+## Les coordonnées de dessin sont celles de la scène (1280×720).
+
+const FOND := "res://assets/hopital/hopital_fond.png"
+const ECRAN_MONITEUR := Rect2(1012, 162, 166, 112)
+const VITRE := Rect2(85, 85, 270, 215)
+const NB_GOUTTES := 60
+const PERIODE_BATTEMENT := 83.0
+const LARGEUR_ECG := 166.0
+
+var _fond: Texture2D
+var _temps := 0.0
+var _gouttes := PackedVector2Array()
+
+
 func _ready() -> void:
-	RenderingServer.set_default_clear_color(Color("DCE8EF"))
+	RenderingServer.set_default_clear_color(Color("0B1024"))
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_fond = load(FOND)
+
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 2050
+	for i in NB_GOUTTES:
+		_gouttes.append(Vector2(rng.randf() * VITRE.size.x, rng.randf() * VITRE.size.y))
+
 	await get_tree().process_frame
 	while Transition.occupe:
 		await get_tree().process_frame
@@ -9,58 +34,45 @@ func _ready() -> void:
 	Transition.aller_vers("res://scenes/intro.tscn")
 
 
+func _process(delta: float) -> void:
+	_temps += delta
+	queue_redraw()
+
+
 func _draw() -> void:
-	# Chambre d'hôpital lumineuse
-	draw_rect(Rect2(0, 0, 1280, 720), Color("DCE8EF"))
-	draw_rect(Rect2(0, 0, 1280, 470), Color("EEF4F6"))
-	draw_rect(Rect2(0, 470, 1280, 250), Color("B9C9D0"))
-	# Fenêtre et lumière du matin
-	draw_rect(Rect2(70, 70, 300, 245), Color("9BBCCB"))
-	draw_rect(Rect2(85, 85, 270, 215), Color("BFE0E8"))
-	draw_line(Vector2(220, 85), Vector2(220, 300), Color.WHITE, 8)
-	draw_line(Vector2(85, 190), Vector2(355, 190), Color.WHITE, 8)
-	# Rideau
-	draw_rect(Rect2(45, 55, 35, 285), Color("7F9DAF"))
-	draw_rect(Rect2(360, 55, 35, 285), Color("7F9DAF"))
-	# Lit et ombre
-	_dessiner_ovale(Vector2(690, 585), Vector2(340, 65), Color("8EA3AD"))
-	draw_rect(Rect2(440, 360, 520, 185), Color("F8FAFB"))
-	draw_rect(Rect2(440, 520, 520, 45), Color("A9BAC3"))
-	draw_rect(Rect2(470, 380, 175, 90), Color("FFFFFF"))
-	draw_rect(Rect2(645, 410, 285, 110), Color("B7D4E0"))
-	# Mère allongée, silhouette provisoire
-	_dessiner_ovale(Vector2(565, 405), Vector2(54, 48), Color("E9B99E"))
-	draw_arc(Vector2(565, 402), 54, PI, TAU, 32, Color("5C4650"), 15)
-	draw_rect(Rect2(620, 430, 210, 72), Color("E8B7C6"))
-	draw_rect(Rect2(620, 430, 210, 18), Color("F5D8E0"))
-	# Table de chevet
-	draw_rect(Rect2(990, 430, 150, 120), Color("B18C78"))
-	draw_rect(Rect2(980, 420, 170, 18), Color("D0AA91"))
-	draw_rect(Rect2(1015, 450, 95, 50), Color("E8D8C7"))
-	# Moniteur cardiaque
-	draw_rect(Rect2(1000, 150, 190, 145), Color("344C5A"))
-	draw_rect(Rect2(1012, 162, 166, 112), Color("D8F0E7"))
-	draw_line(Vector2(1025, 220), Vector2(1050, 220), Color("58B88D"), 4)
-	draw_line(Vector2(1050, 220), Vector2(1070, 190), Color("58B88D"), 4)
-	draw_line(Vector2(1070, 190), Vector2(1090, 245), Color("58B88D"), 4)
-	draw_line(Vector2(1090, 245), Vector2(1110, 215), Color("58B88D"), 4)
-	draw_line(Vector2(1110, 215), Vector2(1165, 215), Color("58B88D"), 4)
-	# Pied roulant du moniteur
-	draw_line(Vector2(1095, 295), Vector2(1095, 390), Color("657B86"), 8)
-	draw_line(Vector2(1050, 390), Vector2(1140, 390), Color("657B86"), 8)
-	# Petite chaise près du lit
-	draw_rect(Rect2(180, 470, 145, 25), Color("6C8793"))
-	draw_rect(Rect2(195, 495, 18, 95), Color("6C8793"))
-	draw_rect(Rect2(300, 495, 18, 95), Color("6C8793"))
-	draw_rect(Rect2(180, 395, 145, 75), Color("8EA9B5"))
-	# Panneau discret
-	draw_rect(Rect2(450, 70, 390, 90), Color("FFFFFF", 0.8))
-	draw_string(ThemeDB.fallback_font, Vector2(485, 125), "HÔPITAL  •  2050", HORIZONTAL_ALIGNMENT_LEFT, 330, 30, Color("45616F"))
+	draw_texture_rect(_fond, Rect2(0, 0, 1280, 720), false)
+	_dessiner_pluie()
+	_dessiner_ecg()
+	_dessiner_enseigne()
 
 
-func _dessiner_ovale(centre: Vector2, rayons: Vector2, couleur: Color) -> void:
+func _dessiner_pluie() -> void:
+	var couleur := Color(0.6, 0.9, 1.0, 0.45)
+	for goutte in _gouttes:
+		var y := fmod(goutte.y + _temps * 240.0, VITRE.size.y)
+		var x := VITRE.position.x + goutte.x
+		var haut := Vector2(x, VITRE.position.y + y)
+		draw_line(haut, haut + Vector2(-3, 10), couleur, 2.0)
+
+
+func _dessiner_ecg() -> void:
+	var ligne_de_base := ECRAN_MONITEUR.position.y + ECRAN_MONITEUR.size.y * 0.5
+	var decalage := fmod(_temps * 150.0, LARGEUR_ECG)
 	var points := PackedVector2Array()
-	for i in range(40):
-		var angle := TAU * float(i) / 40.0
-		points.append(centre + Vector2(cos(angle) * rayons.x, sin(angle) * rayons.y))
-	draw_colored_polygon(points, couleur)
+	var x := ECRAN_MONITEUR.position.x
+	while x <= ECRAN_MONITEUR.end.x:
+		var t := fmod(x - ECRAN_MONITEUR.position.x + decalage, LARGEUR_ECG)
+		var u := fmod(t, PERIODE_BATTEMENT) / PERIODE_BATTEMENT
+		var v := 0.0
+		# pic R puis petite onde T
+		v -= 28.0 * maxf(0.0, 1.0 - absf(u - 0.33) * 20.0)
+		v += 6.0 * maxf(0.0, 1.0 - absf(u - 0.6) * 10.0)
+		points.append(Vector2(x, ligne_de_base + v))
+		x += 3.0
+	draw_polyline(points, Color(0.4, 1.0, 0.7), 2.0)
+
+
+func _dessiner_enseigne() -> void:
+	var lueur := 0.75 + 0.25 * sin(_temps * 6.0)
+	draw_string(ThemeDB.fallback_font, Vector2(485, 125), "HÔPITAL  •  2050",
+			HORIZONTAL_ALIGNMENT_LEFT, 330, 30, Color(1.0, 0.18, 0.58, lueur))
